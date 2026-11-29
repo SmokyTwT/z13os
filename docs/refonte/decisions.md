@@ -151,7 +151,8 @@ cause du clavier détachable, ou faire tourner deux gestionnaires d'énergie.
 **Le démarrage et Windows.**
 - GRUB et « Démarrer Windows » par `next_entry`. Le firmware ASUS refuse les écritures EFI.
 - Le service `smoky-gpu`, qui rend l'écran à la puce Intel si Windows a laissé le mode
-  Ultimate, et le lui remet en repartant sur Windows. Il est éprouvé et testé (tests/test_gpu.py).
+  Ultimate (le lui remettre en repartant sur Windows : réglage `windows_ultimate`, « non » depuis
+  le 29/11). Il est éprouvé et testé (tests/test_gpu.py).
   Il touche au démarrage : on ne le réécrit pas pour le plaisir.
 
 **L'écran de démarrage et la sécurité.**

@@ -619,6 +619,21 @@ class TestVraiScript(Base):
         self.assertEqual(sorted(p.name for p in (d / "var").iterdir()), ["gpu.json"], "pas de fichier temporaire oublié")
         self.assertIn("redémarrage", r.stdout)
 
+    def test_reglages_de_l_image_pas_d_ultimate_automatique(self):
+        """gpu.conf tel que l'image le livre (choix du 29/11) : « Redémarrer sur Windows » ne remet pas le
+        mode Ultimate, même si Windows l'avait déjà eu ; le retour automatique à la puce Intel reste."""
+        d, f = self.dossier(mux="1")
+        livre = RACINE / "etc/smokyos/gpu.conf"                  # dans l'image : /etc/smokyos/gpu.conf
+        (d / "gpu.conf").write_text(livre.read_text())
+        (d / "var").mkdir()
+        (d / "var/gpu.json").write_text(json.dumps({"windows_ultimate": True}))   # Windows l'a déjà eu
+        r = lancer(d, "windows")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(f["mux"].read_text(), "1\n", "l'aiguillage reste sur la puce Intel")
+        self.assertFalse((d / "journal").exists(), "aucune commande")
+        etat = json.loads(lancer(d, "etat").stdout)
+        self.assertEqual((etat["windows_ultimate"], etat["intel_auto"]), (False, True))
+
     def test_demarrage_normal_aucune_commande(self):
         d, f = self.dossier(mux="1")
         r = lancer(d, "demarrage")

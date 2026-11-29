@@ -65,7 +65,7 @@ const gseg = (name, label, options) => (S.g[name] === undefined ? ''
 const fmtDate = new Intl.DateTimeFormat('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
 // Double démarrage : le mode Ultimate de Windows (écran relié à la carte NVIDIA) est un réglage du
-// firmware. Smoky OS le défait au démarrage et le remet en repartant sur Windows (smokygpu.py).
+// firmware. Smoky OS le défait au démarrage, et le remet en repartant sur Windows si gpu.conf le demande (smokygpu.py).
 function muxHint(m) {
   if (!m || m.mux === null || m.mux === undefined) return '';
   if (m.mux === 0) return `<p class="hint">⚠ L'écran est relié à la carte NVIDIA (mode Ultimate de Windows). ${esc(m.probleme || 'Redémarre Smoky OS pour revenir à la puce Intel.')}</p>`;

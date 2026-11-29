@@ -202,10 +202,10 @@ Si le portail expire, relance l'outil.
 - **Mode Ultimate de Windows** (Armoury Crate) : c'est un réglage du firmware, il reste donc en
   place quand on revient sur Smoky OS, et l'écran serait relié à la carte NVIDIA. Smoky OS le
   voit au démarrage, rend l'écran à la puce Intel et **redémarre une fois tout seul** (une
-  trentaine de secondes) ; ensuite tout démarre directement. En repartant par « Redémarrer sur
-  Windows » (Smoky Center), le mode Ultimate est remis : Windows le retrouve sans rien faire.
-  Si tu choisis Windows dans le menu de démarrage, Smoky OS n'a rien pu préparer : Windows
-  démarre en mode Standard. Réglages : `/etc/smokyos/gpu.conf` ; état :
+  trentaine de secondes) ; ensuite tout démarre directement. Smoky OS ne remet plus le mode
+  Ultimate en repartant sur Windows (choix du 29/11) : Windows démarre en mode Standard, et tu le
+  remets dans Armoury Crate ou G-Helper si tu en as besoin (`windows_ultimate=oui` ou `auto`
+  rétablirait l'ancien comportement). Réglages : `/etc/smokyos/gpu.conf` ; état :
   `python3 /usr/libexec/smokyos/smokygpu.py etat`. Garde-fous : un seul redémarrage automatique
   par démarrage, deux essais au plus, et rien du tout si le firmware répond de travers.
 

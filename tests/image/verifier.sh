@@ -206,8 +206,9 @@ else
   attention "bootc absent de l'image : règles non vérifiées"
 fi
 
-titre "Carte graphique (Intel sur Smoky OS, Ultimate sur Windows)"
+titre "Carte graphique (Intel sur Smoky OS ; Ultimate seulement si tu le choisis sous Windows)"
 verifie "réglages présents (/etc/smokyos/gpu.conf)" grep -q '^intel_auto=oui$' /etc/smokyos/gpu.conf
+verifie "pas de mode Ultimate automatique en repartant sur Windows (choix du 29/11)" grep -q '^windows_ultimate=non$' /etc/smokyos/gpu.conf
 verifie "smokygpu.py répond (lecture seule)" bash -c 'python3 -I /usr/libexec/smokyos/smokygpu.py etat | python3 -c "import json, sys; e = json.load(sys.stdin); assert {\"mux\", \"interface\", \"probleme\"} <= set(e)"'
 verifie "le redémarrage sur Windows passe par smokygpu.py" grep -q 'smokygpu.py windows' /usr/libexec/smokyos/smoky-bootonce.sh
 # le noyau de l'image sait-il régler l'aiguillage ? (asus-armoury : noyaux récents ; asus-wmi : anciens)
